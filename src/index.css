@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens.
+ * --accent / --accent-soft are re-assigned at runtime via a data-protocol
+ * attribute on <html> (see useAccentTheme). Every neon line, glow and badge
+ * reads from these variables, so switching protocols recolors the whole app
+ * with zero per-component logic.
+ */
+:root {
+  --accent: 52 211 153; /* emerald-400 default */
+  --accent-soft: 16 185 129;
+  color-scheme: dark;
+}
+
+[data-protocol="gpio"] { --accent: 52 211 153;  --accent-soft: 16 185 129; }  /* emerald */
+[data-protocol="dio"]  { --accent: 56 189 248;  --accent-soft: 14 165 233; }  /* sky */
+[data-protocol="uart"] { --accent: 192 132 252; --accent-soft: 168 85 247; }  /* purple */
+[data-protocol="spi"]  { --accent: 251 146 60;  --accent-soft: 249 115 22; }  /* orange */
+[data-protocol="i2c"]  { --accent: 244 114 182; --accent-soft: 236 72 153; }  /* pink */
+[data-protocol="can"]  { --accent: 250 204 21;  --accent-soft: 234 179 8;  }  /* amber */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #09090b;
+  color: #e4e4e7;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle blueprint grid backdrop for the canvas surfaces. */
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Thin custom scrollbars to keep the dark aesthetic intact. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 9999px;
+}
+
+/* Syntax-highlight tokens for CodeBlock. */
+.tok-c { color: #6b7280; font-style: italic; }
+.tok-s { color: #86efac; }
+.tok-n { color: #fca5a5; }
+.tok-k { color: #93c5fd; }
+
+/* Hide scrollbar but keep scroll (mobile tab strip). */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Neon range slider used by the timeline scrubber. */
+.protocol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+.protocol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #fafafa;
+  border: 2px solid rgb(var(--accent));
+  box-shadow: 0 0 10px -1px rgb(var(--accent) / 0.8);
+  transition: transform 0.12s ease;
+}
+.protocol-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.protocol-range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #fafafa;
+  border: 2px solid rgb(var(--accent));
+  box-shadow: 0 0 10px -1px rgb(var(--accent) / 0.8);
+}
+
+/* Respect reduced-motion preferences without breaking layout. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
